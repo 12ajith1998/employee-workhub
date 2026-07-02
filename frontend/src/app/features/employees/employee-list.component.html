@@ -1,0 +1,71 @@
+<div class="page-header">
+  <h2>Employees</h2>
+  <div class="actions">
+    <input type="text" placeholder="Search employees..." [(ngModel)]="searchTerm" (keyup.enter)="loadEmployees()">
+    <button class="btn-secondary" (click)="loadEmployees()">Search</button>
+    <button class="btn-primary" (click)="openAddForm()">+ Add Employee</button>
+  </div>
+</div>
+
+<div class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th><th>Name</th><th>Email</th><th>Department</th><th>Designation</th><th>Status</th><th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employees">
+        <td>{{ emp.employeeCode }}</td>
+        <td>{{ emp.firstName }} {{ emp.lastName }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.departmentName || '-' }}</td>
+        <td>{{ emp.designation || '-' }}</td>
+        <td><span class="badge" [class.inactive]="emp.status !== 'ACTIVE'">{{ emp.status }}</span></td>
+        <td class="row-actions">
+          <button (click)="editEmployee(emp)">Edit</button>
+          <button class="danger" (click)="remove(emp)">Deactivate</button>
+        </td>
+      </tr>
+      <tr *ngIf="!loading && employees.length === 0">
+        <td colspan="7" class="empty">No employees found.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="modal-overlay" *ngIf="showForm" (click)="showForm = false">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h3>{{ form.id ? 'Edit Employee' : 'Add Employee' }}</h3>
+    <div class="error" *ngIf="error">{{ error }}</div>
+    <form (ngSubmit)="save()">
+      <div class="grid-2">
+        <div><label>Employee Code</label><input [(ngModel)]="form.employeeCode" name="employeeCode" required></div>
+        <div><label>Status</label>
+          <select [(ngModel)]="form.status" name="status">
+            <option value="ACTIVE">ACTIVE</option>
+            <option value="INACTIVE">INACTIVE</option>
+          </select>
+        </div>
+        <div><label>First Name</label><input [(ngModel)]="form.firstName" name="firstName" required></div>
+        <div><label>Last Name</label><input [(ngModel)]="form.lastName" name="lastName" required></div>
+        <div><label>Email</label><input type="email" [(ngModel)]="form.email" name="email" required></div>
+        <div><label>Phone</label><input [(ngModel)]="form.phone" name="phone"></div>
+        <div *ngIf="!form.id"><label>Password</label><input type="password" [(ngModel)]="form.password" name="password" placeholder="Default: Welcome@123"></div>
+        <div><label>Designation</label><input [(ngModel)]="form.designation" name="designation"></div>
+        <div>
+          <label>Department</label>
+          <select [(ngModel)]="form.departmentId" name="departmentId">
+            <option [ngValue]="null">-- Select --</option>
+            <option *ngFor="let d of departments" [ngValue]="d.id">{{ d.name }}</option>
+          </select>
+        </div>
+        <div><label>Date of Joining</label><input type="date" [(ngModel)]="form.dateOfJoining" name="dateOfJoining"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" (click)="showForm = false">Cancel</button>
+        <button type="submit" class="btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+</div>

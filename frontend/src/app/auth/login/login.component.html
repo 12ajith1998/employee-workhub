@@ -1,0 +1,23 @@
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="brand">
+      <span class="brand-mark">EW</span>
+      <h1>Employee WorkHub</h1>
+      <p>Sign in to your workspace</p>
+    </div>
+
+    <form (ngSubmit)="submit()" #loginForm="ngForm">
+      <label>Email</label>
+      <input type="email" name="email" [(ngModel)]="email" placeholder="you@company.com" required>
+
+      <label>Password</label>
+      <input type="password" name="password" [(ngModel)]="password" placeholder="••••••••" required>
+
+      <div class="error" *ngIf="error">{{ error }}</div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Signing in...' : 'Sign In' }}
+      </button>
+    </form>
+  </div>
+</div>
